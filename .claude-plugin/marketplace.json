@@ -8,6 +8,7 @@
   "plugins": [
     { "name": "output-styles", "source": "./plugins/output-styles", "description": "自用的 Claude Code output styles" },
     { "name": "statusline", "source": "./plugins/statusline", "description": "以 Rust 實作的 Claude Code statusline，首次使用時在本機編譯" },
-    { "name": "usage-stats", "source": "./plugins/usage-stats", "description": "在 statusline 顯示 Claude Code 的 token 用量與等值 API 金額" }
+    { "name": "usage-stats", "source": "./plugins/usage-stats", "description": "在 statusline 顯示 Claude Code 的 token 用量與等值 API 金額" },
+    { "name": "vocab-coach", "source": "./plugins/vocab-coach", "description": "從對話紀錄找出可以換成專業術語的描述，累積個人詞彙" }
   ]
 }

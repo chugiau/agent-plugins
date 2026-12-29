@@ -1,0 +1,7 @@
+{
+  "name": "vocab-coach",
+  "version": "0.1.0",
+  "description": "從對話紀錄找出可以換成專業術語的描述，累積個人詞彙",
+  "author": { "name": "Kán Chúgiâu", "url": "https://github.com/chugiau" },
+  "license": "MIT"
+}
