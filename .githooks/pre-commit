@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
+  mise exec -- betterleaks stdin --git-diff --redact --no-banner --log-level=warn --validate=false --analyze=false

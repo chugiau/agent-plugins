@@ -22,6 +22,18 @@ claude plugin install <plugin>@chugiau
 
 3. 執行 `claude plugin validate .` 與 `claude plugin validate ./plugins/<name>` 驗證。
 
+## 開發環境
+
+需要 [mise](https://mise.jdx.dev)。clone 後執行一次，啟用以 [betterleaks](https://github.com/betterleaks/betterleaks) 掃描 secret 的 Git hooks：
+
+```sh
+mise trust
+mise install
+git config core.hooksPath .githooks
+```
+
+commit 前會掃描已暫存的變更，push 前會掃描遠端還沒有的 commit。找到 secret 或無法執行掃描時，操作會中止。確認是誤判時，在該行加上 `betterleaks:allow` 註解。
+
 ## 授權
 
 [MIT](LICENSE)

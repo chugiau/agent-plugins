@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+remote=$1
+
+while read -r _ local_oid _ _; do
+  [[ $local_oid =~ ^0+$ ]] && continue
+
+  commits=$(git rev-list "$local_oid" --not --remotes="$remote")
+  [[ -z $commits ]] && continue
+
+  mise exec -- betterleaks git . --commit-list-file=- --include=merges,commit-messages \
+    --redact --no-banner --log-level=warn --validate=false --analyze=false <<<"$commits"
+done
