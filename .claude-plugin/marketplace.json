@@ -6,6 +6,7 @@
     "url": "https://github.com/chugiau"
   },
   "plugins": [
-    { "name": "output-styles", "source": "./plugins/output-styles", "description": "自用的 Claude Code output styles" }
+    { "name": "output-styles", "source": "./plugins/output-styles", "description": "自用的 Claude Code output styles" },
+    { "name": "statusline", "source": "./plugins/statusline", "description": "以 Rust 實作的 Claude Code statusline，首次使用時在本機編譯" }
   ]
 }
