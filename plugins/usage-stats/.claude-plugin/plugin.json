@@ -1,0 +1,8 @@
+{
+  "name": "usage-stats",
+  "version": "0.1.0",
+  "description": "在 statusline 顯示 Claude Code 的 token 用量與等值 API 金額",
+  "author": { "name": "Kán Chúgiâu", "url": "https://github.com/chugiau" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
