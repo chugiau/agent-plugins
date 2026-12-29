@@ -1,4 +1,4 @@
-# claude-plugins
+# agent-plugins
 
 我自用的 [Claude Code](https://code.claude.com/docs/en/plugins) plugin marketplace。
 
@@ -7,7 +7,7 @@
 ## 使用
 
 ```sh
-claude plugin marketplace add chugiau/claude-plugins
+claude plugin marketplace add chugiau/agent-plugins
 claude plugin install <plugin>@chugiau
 ```
 
