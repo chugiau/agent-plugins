@@ -2,7 +2,7 @@
 
 我自用的 [Claude Code](https://code.claude.com/docs/en/plugins) plugin marketplace。
 
-> 這是個人用途的 repo，公開僅供參考，不接受外部 PR。
+> 這是個人用途的 repo，公開僅供參考，不接受外部 issue 與 PR。
 
 ## 使用
 
@@ -21,3 +21,7 @@ claude plugin install <plugin>@chugiau
    ```
 
 3. 執行 `claude plugin validate .` 與 `claude plugin validate ./plugins/<name>` 驗證。
+
+## 授權
+
+[MIT](LICENSE)
