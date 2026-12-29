@@ -71,8 +71,7 @@ pub fn build(data: &Value, project_dir: Option<&str>, git: &Git, claude_md: usiz
     let get = |ptr| text(data, ptr);
     let mut out = Items(Vec::with_capacity(32));
 
-    let model = get("/model/display_name").unwrap_or_else(|| "Unknown".to_owned());
-    out.push(0, 5 + len(&model), format!("🧠 {BOLD}[{model}]{RESET}"));
+    out.0.push(model_item(data));
 
     if let Some(mode) = get("/vim/mode") {
         let color = match mode.as_str() {
@@ -138,16 +137,6 @@ pub fn build(data: &Value, project_dir: Option<&str>, git: &Git, claude_md: usiz
     if let Some(version) = get("/version") {
         out.plain(2, format!("current: {version}"));
     }
-    if let Some(level) = get("/effort/level") {
-        let color = match level.as_str() {
-            "low" => GREEN,
-            "medium" => YELLOW,
-            "high" => ORANGE,
-            "xhigh" | "max" => RED,
-            _ => RESET,
-        };
-        out.push(2, 10 + len(&level), format!("✦ effort:{color}{level}{RESET}"));
-    }
     if let Some(style) = get("/output_style/name").filter(|s| !s.eq_ignore_ascii_case("default")) {
         out.icon(3, "✎", "", &style);
     }
@@ -182,6 +171,28 @@ pub fn build(data: &Value, project_dir: Option<&str>, git: &Git, claude_md: usiz
     out.0
 }
 
+fn model_item(data: &Value) -> Item {
+    let model = text(data, "/model/display_name").unwrap_or_else(|| "Unknown".to_owned());
+    let (effort, effort_width) = match text(data, "/effort/level") {
+        Some(level) => {
+            let color = match level.as_str() {
+                "low" => GREEN,
+                "medium" => YELLOW,
+                "high" => ORANGE,
+                "xhigh" | "max" => RED,
+                _ => RESET,
+            };
+            (format!(" / {color}{level}{RESET}{BOLD}"), 3 + len(&level))
+        }
+        None => (String::new(), 0),
+    };
+    Item {
+        text: format!("🧠 {BOLD}[{model}{effort}]{RESET}"),
+        width: 5 + len(&model) + effort_width,
+        priority: 0,
+    }
+}
+
 fn push_git(out: &mut Items, git: &Git, worktree: Option<&str>) {
     if !git.branch.is_empty() && !worktree.is_some_and(|w| git.branch.contains(w)) {
         let short = truncate(&git.branch, if worktree.is_some() { 28 } else { 30 });
@@ -211,5 +222,24 @@ fn push_git(out: &mut Items, git: &Git, worktree: Option<&str>) {
     if git.added > 0 || git.deleted > 0 {
         let (added, deleted) = (count(GREEN, "+", git.added), count(RED, "-", git.deleted));
         out.push(3, width(git.added) + 1 + width(git.deleted) + 6, format!("{added}/{deleted} lines"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn model_includes_effort_when_present() {
+        let item = model_item(&json!({
+            "model": {"display_name": "Opus 5.6"}, "effort": {"level": "medium"},
+        }));
+        assert_eq!(item.text, format!("🧠 {BOLD}[Opus 5.6 / {YELLOW}medium{RESET}{BOLD}]{RESET}"));
+        assert_eq!(item.width, len("🧠 [Opus 5.6 / medium]"));
+
+        let item = model_item(&json!({"model": {"display_name": "Haiku"}}));
+        assert_eq!(item.text, format!("🧠 {BOLD}[Haiku]{RESET}"));
+        assert_eq!(item.width, len("🧠 [Haiku]"));
     }
 }

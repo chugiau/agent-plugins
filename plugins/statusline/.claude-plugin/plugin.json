@@ -1,6 +1,6 @@
 {
   "name": "statusline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "以 Rust 實作的 Claude Code statusline，首次使用時在本機編譯",
   "author": { "name": "Kán Chúgiâu", "url": "https://github.com/chugiau" },
   "license": "MIT"
