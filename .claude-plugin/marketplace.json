@@ -1,0 +1,9 @@
+{
+  "name": "chugiau",
+  "description": "Chugiau's personal Claude Code plugins",
+  "owner": {
+    "name": "Kán Chúgiâu",
+    "url": "https://github.com/chugiau"
+  },
+  "plugins": []
+}
