@@ -5,5 +5,7 @@
     "name": "Kán Chúgiâu",
     "url": "https://github.com/chugiau"
   },
-  "plugins": []
+  "plugins": [
+    { "name": "output-styles", "source": "./plugins/output-styles", "description": "自用的 Claude Code output styles" }
+  ]
 }

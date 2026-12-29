@@ -1,0 +1,7 @@
+{
+  "name": "output-styles",
+  "version": "0.1.0",
+  "description": "自用的 Claude Code output styles",
+  "author": { "name": "Kán Chúgiâu", "url": "https://github.com/chugiau" },
+  "license": "MIT"
+}
